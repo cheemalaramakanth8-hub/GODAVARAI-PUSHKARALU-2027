@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8"><title>Pushkaralu QR Seva</title>
+<meta name="claude:search" content="Volunteer app for Godavari Pushkaralu. Volunteers log in, register pilgrim families with QR codes, scan checkpoints, raise and find missing-person complaints, and delete family data. Saffron themed lost-and-found style tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--bg:#fff8f0;--fg:#2b1a0e;--card:#fff;--ac:#d9630b;--bd:#f0d9c0;--ok:#1b7a3d;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c130b;--fg:#f6e9db;--card:#2a1d12;--bd:#4a3522;--ac:#f08a3c;--ok:#5fd08a;--er:#ff8a80}}
+:root[data-theme=dark]{--bg:#1c130b;--fg:#f6e9db;--card:#2a1d12;--bd:#4a3522;--ac:#f08a3c;--ok:#5fd08a;--er:#ff8a80}
+body{margin:0 auto;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;max-width:560px;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
+button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px;font-size:16px;width:100%;margin:5px 0}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+input{width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.msg{padding:10px;border-radius:8px;margin:8px 0}
+.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.er{background:color-mix(in srgb,var(--er) 18%,transparent);color:var(--er)}
+small{opacity:.8}.chip{width:auto;display:inline-block;padding:6px 10px;font-size:14px}
+</style><!--MOCK--></head><body>
+<h2>🙏 Pushkaralu QR Seva</h2><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+let tok=null,me=null,mode=null,fam=null,ef=null,seen=new Set(),scanner=null,poll=null;
+const say=(t,c='ok')=>`<div class="msg ${c}">${t}</div>`;
+async function realApi(p,b){const r=await fetch('/api/'+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error');return j}
+const api=(p,b)=>window.MOCK_API?window.MOCK_API(p,b):realApi(p,b);
+function login(msg=''){clearInterval(poll);app.innerHTML=`<div class="card"><h3>Volunteer Login</h3>${msg}<input id="u" placeholder="Volunteer ID"><input id="p" type="password" placeholder="Password"><button onclick="doLogin()">Login</button>${window.MOCK_API?'<small>Demo: vol1, vol2, vol3, vol4 · password pass123 (counter 1-4)</small>':''}</div>`}
+async function doLogin(){try{const r=await api('login',{id:$('#u').value.trim(),password:$('#p').value});tok=r.token;me=r;dash()}catch(e){login(say('ID leda password tappu','er'))}}
+function dash(){stop();clearInterval(poll);
+ app.innerHTML=`<div class="card"><b>${me.name}</b> · Counter ${me.counter} <button class="s" style="width:auto;float:right;padding:4px 10px" onclick="tok=null;login()">Logout</button></div><div id="alerts"></div>
+ <div class="grid"><button onclick="start('entry')">📝 Data Entry</button><button onclick="start('checkpoint')">✅ Checkpoint Scan</button><button onclick="start('raise')">🚨 Raise Complaint</button><button onclick="start('find')">🔍 Find Complaint</button></div><button onclick="start('delete')" style="background:var(--er)">🗑️ Data Delete</button>`;
+ const load=async()=>{try{const a=await api('alerts');$('#alerts').innerHTML=a.map(c=>say(`⚠️ Family <b>${c.family_id}</b>: ${c.missing_names}. Last scan counter ${c.last_counter}. Head: ${c.head_name} 📞 ${c.contact}`,'er')).join('')}catch(e){}};
+ load();poll=setInterval(load,8000)}
+function start(m){mode=m;fam=null;ef=null;seen=new Set();scanScreen()}
+const prog=()=>fam?`<div class="card"><b>${fam.family_id}</b> · Head: ${fam.head_name} · 📞 ${fam.contact}<br>`+fam.members.map(m=>`${seen.has(m.code)?'✅':'⬜'} ${m.name}${m.role==='head'?' (head)':''}`).join('<br>')+`<br><small>${seen.size}/${fam.members.length} scanned</small></div>`:'';
+function scanScreen(extra=''){const t={entry:'Data Entry',checkpoint:'Checkpoint Scan',raise:'Raise Complaint',find:'Find Complaint',delete:'Data Delete'}[mode];
+ app.innerHTML=`<div class="card"><h3>${t}</h3>${ef?`<small>Current family: <b>${ef}</b></small>`:''}${extra}${prog()}${mode==='checkpoint'&&fam?'<button style="background:var(--er)" onclick="finish()">Finish (missing unte report)</button>':''}<div id="reader"></div><div id="camerr"></div>
+ <input id="img" type="file" accept="image/*" capture="environment" style="display:none" onchange="scanImg(this.files[0])"><button class="s" onclick="$('#img').click()">📷 Photo teesi QR scan</button>
+ <input id="man" placeholder="QR code manual ga (e.g. QR-0001)"><button onclick="onScan($('#man').value.trim())">Submit code</button>
+ ${window.MOCK_API?'<small>Demo codes:</small> '+[1,2,3,4,5,6,7,8].map(n=>{const c='QR-000'+n;return `<button class="s chip" onclick="onScan('${c}')">${c}</button>`}).join(' '):''}
+ <button class="s" onclick="dash()">⬅ Dashboard</button></div>`;
+ try{scanner=new Html5Qrcode('reader');scanner.start({facingMode:'environment'},{fps:10,qrbox:220},t=>onScan(t),()=>{}).catch(()=>{$('#camerr').innerHTML=say('Live camera open avvaledu. Photo button leda manual code vadandi.','er')})}catch(e){}}
+function stop(){try{scanner&&scanner.isScanning&&scanner.stop()}catch(e){}}
+async function scanImg(f){if(!f)return;stop();try{const h=new Html5Qrcode('reader');onScan(await h.scanFile(f,false))}catch(e){$('#camerr').innerHTML=say('QR kanipinchaledu, malli clear ga photo teeyandi','er')}}
+async function onScan(code){if(!code)return;stop();try{
+ if(mode==='entry')return entryForm(code);
+ if(mode==='raise'){const r=await api('complaint',{code});return scanScreen(say(`Complaint raised (${r.family_id}). Counter ${r.notify_counter} volunteer ki message vellindi.`))}
+ if(mode==='find'){const r=await api('find',{code});return scanScreen(r.found?say('✅ '+r.message):say('Ee family meeda open complaint ledu','er'))}
+ const r=await api(mode==='checkpoint'?'checkpoint':'family',{code});
+ if(fam&&r.family_id!==fam.family_id)throw new Error('Ee QR vere family di. Mundu ee family complete cheyyandi.');
+ fam=r;seen.add(code);
+ if(seen.size>=fam.members.length)return mode==='checkpoint'?await finish():await wipe();
+ scanScreen(say(`Scanned ✔. Inka ${fam.members.length-seen.size} members migilaru.`))
+}catch(e){scanScreen(say(e.message,'er'))}}
+async function finish(){try{const h=fam,r=await api('checkpoint/finish',{family_id:h.family_id,scanned:[...seen]});fam=null;seen=new Set();
+ scanScreen(r.complete?say(`✅ Family ${h.family_id} anta scan ayyaru (${h.members.length}/${h.members.length}).`):say(`⚠️ Missing: ${r.missing.join(', ')}. Counter ${r.notify_counter} volunteer ki complaint vellindi. Head: ${h.head_name} 📞 ${h.contact}`,'er'))}catch(e){scanScreen(say(e.message,'er'))}}
+async function wipe(){const h=fam;await api('delete',{family_id:h.family_id,codes:[...seen]});fam=null;seen=new Set();scanScreen(say(`SUCCESS ✅ Family ${h.family_id} (${h.members.length} members) data mottam delete ayyindi.`))}
+function entryForm(code){app.innerHTML=`<div class="card"><h3>New QR: ${code}</h3><input id="nm" placeholder="Name">${ef?`<small>Family ${ef} ki member ga add avtundi</small>`:`<input id="ad" inputmode="numeric" maxlength="4" placeholder="Aadhaar last 4 digits"><input id="ct" inputmode="numeric" maxlength="10" placeholder="Contact number (10 digits)">`}<button onclick="saveEntry('${code}')">Save</button><button class="s" onclick="scanScreen()">Cancel</button></div>`}
+async function saveEntry(code){const name=$('#nm').value.trim();if(!name)return alert('Name ivvandi');
+ try{const b={code,name};if(ef)b.family_id=ef;else{b.aadhar_last4=$('#ad').value.trim();b.contact=$('#ct').value.trim()}
+  const r=await api('entry',b);ef=r.family_id;
+  scanScreen(say(`Saved: ${name} → ${ef}. Next family member QR scan cheyyandi.`)+`<button class="s" onclick="ef=null;scanScreen()">Family complete (new family)</button>`)}catch(e){scanScreen(say(e.message,'er'))}}
+login();
+</script></body></html>
