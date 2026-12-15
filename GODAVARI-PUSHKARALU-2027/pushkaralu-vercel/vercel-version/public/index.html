@@ -3,20 +3,60 @@
 <meta name="claude:search" content="Volunteer app for Godavari Pushkaralu. Volunteers log in, register pilgrim families with QR codes, scan checkpoints, raise and find missing-person complaints, and delete family data. Saffron themed lost-and-found style tool.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;700&display=swap">
 <style>
-:root{--bg:#fff8f0;--fg:#2b1a0e;--card:#fff;--ac:#d9630b;--bd:#f0d9c0;--ok:#1b7a3d;--er:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c130b;--fg:#f6e9db;--card:#2a1d12;--bd:#4a3522;--ac:#f08a3c;--ok:#5fd08a;--er:#ff8a80}}
-:root[data-theme=dark]{--bg:#1c130b;--fg:#f6e9db;--card:#2a1d12;--bd:#4a3522;--ac:#f08a3c;--ok:#5fd08a;--er:#ff8a80}
-body{margin:0 auto;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;max-width:560px;padding:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
-button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px;font-size:16px;width:100%;margin:5px 0}
-button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
-input{width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.msg{padding:10px;border-radius:8px;margin:8px 0}
-.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.er{background:color-mix(in srgb,var(--er) 18%,transparent);color:var(--er)}
-small{opacity:.8}.chip{width:auto;display:inline-block;padding:6px 10px;font-size:14px}
+:root{--bg:#fff3dc;--fg:#4a1d0f;--card:#fffaf0;--ac:#c2410c;--ac2:#ea580c;--bt:#fff;--gold:#d4a017;--bd:#e8c98a;--ok:#1b7a3d;--er:#a61e1e;--h1:#6b1a0c;--h2:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#25100a;--fg:#fbe9c8;--card:#3a1a10;--ac:#f59e0b;--ac2:#fbbf24;--bt:#2a0f08;--bd:#7a5a2a;--ok:#5fd08a;--er:#ff8a80}}
+:root[data-theme=dark]{--bg:#25100a;--fg:#fbe9c8;--card:#3a1a10;--ac:#f59e0b;--ac2:#fbbf24;--bt:#2a0f08;--bd:#7a5a2a;--ok:#5fd08a;--er:#ff8a80}
+body{margin:0 auto;color:var(--fg);font-family:'Noto Serif Telugu',Georgia,serif;max-width:560px;padding:16px;min-height:100vh;
+ background:radial-gradient(circle at 15% 0%,rgba(245,158,11,.28),transparent 42%),radial-gradient(circle at 100% 35%,rgba(194,65,12,.16),transparent 45%),radial-gradient(circle,rgba(212,160,23,.18) 1.5px,transparent 1.6px) 0 0/22px 22px,var(--bg)}
+.hd{text-align:center;color:#ffe9b8;background:linear-gradient(135deg,var(--h1),var(--h2));border:2px solid var(--gold);border-radius:18px;padding:14px 10px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(107,26,12,.35),inset 0 0 0 3px rgba(255,211,107,.25)}
+.hd .om{font-size:32px;color:#ffd36b;line-height:1}.hd h1{margin:6px 0 2px;font-size:21px;letter-spacing:.3px}.hd small{opacity:.92}
+.orn{text-align:center;color:var(--gold);letter-spacing:6px;margin:2px 0 8px}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(122,31,14,.12)}
+h3{margin:0 0 8px;color:var(--ac)}
+button{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--bt);border:1px solid var(--gold);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;width:100%;margin:5px 0;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac);box-shadow:none}
+input{width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);font-size:16px;font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.msg{padding:10px;border-radius:10px;margin:8px 0;border-left:4px solid currentColor}
+.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.er{background:color-mix(in srgb,var(--er) 16%,transparent);color:var(--er)}
+small{opacity:.85}.chip{width:auto;display:inline-block;padding:6px 10px;font-size:14px}.ft{text-align:center;color:var(--ac);margin:18px 0 6px;font-size:14px}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg);filter:drop-shadow(0 0 4px #ffb703)}50%{transform:scale(1.12) rotate(3deg);filter:drop-shadow(0 0 10px #ffd36b)}}
+@keyframes glow{0%,100%{text-shadow:0 0 6px rgba(255,211,107,.45)}50%{text-shadow:0 0 18px rgba(255,211,107,1),0 0 30px rgba(245,158,11,.7)}}
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pop{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+@keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:.6}100%{transform:translateY(110vh) rotate(360deg) translateX(40px);opacity:.1}}
+.card{animation:up .45s ease both}.msg{animation:pop .4s ease both}#alerts .msg{animation:none}
+.om,.orn{animation:glow 3s ease-in-out infinite}.flame{display:inline-block;animation:flick 1.6s ease-in-out infinite}
+.hd{position:relative;overflow:hidden}.hd::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,236,170,.28) 50%,transparent 65%);background-size:200% 100%;animation:shine 5s linear infinite;pointer-events:none}
+button{transition:transform .15s,filter .15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:active{transform:scale(.96)}
+.pt{position:fixed;top:-30px;z-index:-1;pointer-events:none;animation:fall linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pt{display:none}}
+
+@keyframes tileIn{0%{opacity:0;transform:translateY(34px) scale(.78) rotate(-5deg)}70%{transform:translateY(-4px) scale(1.04) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes tileGlow{0%,100%{box-shadow:0 2px 5px rgba(0,0,0,.15),0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 2px 8px rgba(0,0,0,.18),0 0 14px 3px rgba(245,158,11,.55)}}
+@keyframes sweep{0%{left:-60%}100%{left:140%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+@keyframes alertPulse{0%,100%{box-shadow:0 0 0 0 rgba(166,30,30,.5)}50%{box-shadow:0 0 0 7px rgba(166,30,30,0)}}
+@keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx,20px),-110vh) scale(1.2);opacity:0}}
+.tile{position:relative;overflow:hidden;animation:tileIn .65s cubic-bezier(.2,1.2,.4,1) both,tileGlow 3.6s ease-in-out 1s infinite}
+.grid .tile:nth-child(1){animation-delay:.05s,1s}.grid .tile:nth-child(2){animation-delay:.18s,1.4s}.grid .tile:nth-child(3){animation-delay:.31s,1.8s}.grid .tile:nth-child(4){animation-delay:.44s,2.2s}.grid+.tile{animation-delay:.6s,2.6s}
+.tile::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);pointer-events:none}
+.tile:hover::after,.tile:active::after{animation:sweep .8s ease}
+.ctr{animation:slideDown .6s ease both}
+.ring{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-4px;margin-right:8px;background:conic-gradient(#d4a017,#c2410c,#f59e0b,#fff3b0,#d4a017);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px);animation:spin 5s linear infinite}
+#alerts .msg{animation:alertPulse 1.6s ease-in-out infinite}
+.em{position:fixed;bottom:-20px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff3b0,#f59e0b 55%,transparent 72%);display:none;z-index:-1;pointer-events:none;animation:rise linear infinite}
+body.d .em{display:block}body.d .pt{display:none}
+@media (prefers-reduced-motion:reduce){.em{display:none!important}}
+#tg{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:42px;height:42px;padding:0;margin:0;border-radius:50%;font-size:20px;line-height:1;z-index:20;background:var(--card);color:var(--fg);border:1px solid var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.25);animation:none;transition:transform .45s,background-color .4s}
+#tg:hover{filter:none;transform:rotate(25deg)}#tg:active{transform:rotate(200deg) scale(.9)}
+.card,input{transition:background-color .4s,border-color .4s,color .4s}
 </style><!--MOCK--></head><body>
-<h2>🙏 Pushkaralu QR Seva</h2><div id="app"></div>
+<button id="tg" onclick="toggleTheme()" aria-label="Light / Dark mode" title="Light / Dark mode">🌙</button><div class="hd"><div class="om">ॐ</div><h1><span class="flame">🪔</span> గోదావరి పుష్కరాలు 2027 <span class="flame">🪔</span></h1><small>Pushkaralu QR Seva · యాత్రికుల సేవ</small></div><div class="orn">❖ ❖ ❖</div><div id="app"></div><div class="ft">🙏 సర్వే జనాః సుఖినో భవంతు 🙏</div>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
 let tok=null,me=null,mode=null,fam=null,ef=null,seen=new Set(),scanner=null,poll=null;
@@ -24,16 +64,16 @@ const say=(t,c='ok')=>`<div class="msg ${c}">${t}</div>`;
 async function realApi(p,b){const r=await fetch('/api/'+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error');return j}
 const api=(p,b)=>window.MOCK_API?window.MOCK_API(p,b):realApi(p,b);
-function login(msg=''){clearInterval(poll);app.innerHTML=`<div class="card"><h3>Volunteer Login</h3>${msg}<input id="u" placeholder="Volunteer ID"><input id="p" type="password" placeholder="Password"><button onclick="doLogin()">Login</button>${window.MOCK_API?'<small>Demo: vol1, vol2, vol3, vol4 · password pass123 (counter 1-4)</small>':''}</div>`}
-async function doLogin(){try{const r=await api('login',{id:$('#u').value.trim(),password:$('#p').value});tok=r.token;me=r;dash()}catch(e){login(say('ID leda password tappu','er'))}}
-function dash(){stop();clearInterval(poll);
- app.innerHTML=`<div class="card"><b>${me.name}</b> · Counter ${me.counter} <button class="s" style="width:auto;float:right;padding:4px 10px" onclick="tok=null;login()">Logout</button></div><div id="alerts"></div>
- <div class="grid"><button onclick="start('entry')">📝 Data Entry</button><button onclick="start('checkpoint')">✅ Checkpoint Scan</button><button onclick="start('raise')">🚨 Raise Complaint</button><button onclick="start('find')">🔍 Find Complaint</button></div><button onclick="start('delete')" style="background:var(--er)">🗑️ Data Delete</button>`;
+function login(msg=''){document.body.className='';clearInterval(poll);app.innerHTML=`<div class="card"><h3>Volunteer Login</h3>${msg}<input id="u" placeholder="Volunteer ID" autocapitalize="off" autocorrect="off" autocomplete="username" spellcheck="false"><input id="p" type="password" placeholder="Password" autocapitalize="off" autocomplete="current-password"><button onclick="doLogin()">Login</button>${window.MOCK_API?'<small>Demo: vol1, vol2, vol3, vol4 · password pass123 (counter 1-4)</small>':''}</div>`}
+async function doLogin(){try{const r=await api('login',{id:$('#u').value.trim().toLowerCase(),password:$('#p').value.trim()});tok=r.token;me=r;dash()}catch(e){login(say('ID leda password tappu','er'))}}
+function dash(){document.body.className='d';stop();clearInterval(poll);
+ app.innerHTML=`<div class="card ctr"><span class="ring"></span><b>${me.name}</b> · Counter ${me.counter} <button class="s" style="width:auto;float:right;padding:4px 10px" onclick="tok=null;login()">Logout</button></div><div id="alerts"></div>
+ <div class="grid"><button class="tile" onclick="start('entry')">📝 Data Entry</button><button class="tile" onclick="start('checkpoint')">✅ Checkpoint Scan</button><button class="tile" onclick="start('raise')">🚨 Raise Complaint</button><button class="tile" onclick="start('find')">🔍 Find Complaint</button></div><button class="tile" onclick="start('delete')" style="background:var(--er)">🗑️ Data Delete</button>`;
  const load=async()=>{try{const a=await api('alerts');$('#alerts').innerHTML=a.map(c=>say(`⚠️ Family <b>${c.family_id}</b>: ${c.missing_names}. Last scan counter ${c.last_counter}. Head: ${c.head_name} 📞 ${c.contact}`,'er')).join('')}catch(e){}};
  load();poll=setInterval(load,8000)}
 function start(m){mode=m;fam=null;ef=null;seen=new Set();scanScreen()}
 const prog=()=>fam?`<div class="card"><b>${fam.family_id}</b> · Head: ${fam.head_name} · 📞 ${fam.contact}<br>`+fam.members.map(m=>`${seen.has(m.code)?'✅':'⬜'} ${m.name}${m.role==='head'?' (head)':''}`).join('<br>')+`<br><small>${seen.size}/${fam.members.length} scanned</small></div>`:'';
-function scanScreen(extra=''){const t={entry:'Data Entry',checkpoint:'Checkpoint Scan',raise:'Raise Complaint',find:'Find Complaint',delete:'Data Delete'}[mode];
+function scanScreen(extra=''){document.body.className='';const t={entry:'Data Entry',checkpoint:'Checkpoint Scan',raise:'Raise Complaint',find:'Find Complaint',delete:'Data Delete'}[mode];
  app.innerHTML=`<div class="card"><h3>${t}</h3>${ef?`<small>Current family: <b>${ef}</b></small>`:''}${extra}${prog()}${mode==='checkpoint'&&fam?'<button style="background:var(--er)" onclick="finish()">Finish (missing unte report)</button>':''}<div id="reader"></div><div id="camerr"></div>
  <input id="img" type="file" accept="image/*" capture="environment" style="display:none" onchange="scanImg(this.files[0])"><button class="s" onclick="$('#img').click()">📷 Photo teesi QR scan</button>
  <input id="man" placeholder="QR code manual ga (e.g. QR-0001)"><button onclick="onScan($('#man').value.trim())">Submit code</button>
@@ -60,5 +100,12 @@ async function saveEntry(code){const name=$('#nm').value.trim();if(!name)return 
  try{const b={code,name};if(ef)b.family_id=ef;else{b.aadhar_last4=$('#ad').value.trim();b.contact=$('#ct').value.trim()}
   const r=await api('entry',b);ef=r.family_id;
   scanScreen(say(`Saved: ${name} → ${ef}. Next family member QR scan cheyyandi.`)+`<button class="s" onclick="ef=null;scanScreen()">Family complete (new family)</button>`)}catch(e){scanScreen(say(e.message,'er'))}}
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=['🌸','🏵️','🌼'];for(let i=0;i<9;i++){const s=document.createElement('span');s.className='pt';s.textContent=c[i%3];s.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*12}s;font-size:${14+Math.random()*10}px`;document.body.appendChild(s)}})();
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<16;i++){const s=document.createElement('span');s.className='em';s.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*10}s;--dx:${(Math.random()*60-30)|0}px`;document.body.appendChild(s)}})();
+function curTheme(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('pk-theme',t)}catch(e){}$('#tg').textContent=t==='dark'?'☀️':'🌙'}
+function toggleTheme(){setTheme(curTheme()==='dark'?'light':'dark')}
+try{const s=localStorage.getItem('pk-theme');if(s)document.documentElement.dataset.theme=s}catch(e){}
+$('#tg').textContent=curTheme()==='dark'?'☀️':'🌙';
 login();
 </script></body></html>
